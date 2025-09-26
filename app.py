@@ -1,13 +1,17 @@
+import os
 from flask import Flask, request
-import requests, os
+import requests
 
 app = Flask(__name__)
 
-DIAFLOW_WEBHOOK = "https://api.diaflow.io/api/v1/builders/lEdUGs1aKH/webhook"
+BUILDER_ID = os.environ.get("DIAFLOW_BUILDER_ID")
+API_KEY = os.environ.get("DIAFLOW_API_KEY")
+
+DIAFLOW_WEBHOOK = f"https://api.diaflow.io/api/v1/builders/{BUILDER_ID}/webhook"
+
 HEADERS = {
     "Content-Type": "application/json"
 }
-API_KEY = os.environ.get("DIAFLOW_API_KEY") 
 
 @app.route("/slack/ipcheck", methods=["POST"])
 def ipcheck():
