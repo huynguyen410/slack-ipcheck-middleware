@@ -1,15 +1,13 @@
 from flask import Flask, request
-import requests
-import os
+import requests, os
 
 app = Flask(__name__)
 
-# Diaflow API config
-DIAFLOW_API = f"https://api.diaflow.io/api/v1/builders/{os.environ.get('DIAFLOW_BUILDER_ID')}/process"
+DIAFLOW_WEBHOOK = "https://api.diaflow.io/api/v1/builders/lEdUGs1aKH/webhook"
 HEADERS = {
-    "X-API-Key": os.environ.get("DIAFLOW_API_KEY"),
     "Content-Type": "application/json"
 }
+API_KEY = os.environ.get("DIAFLOW_API_KEY") 
 
 @app.route("/slack/ipcheck", methods=["POST"])
 def ipcheck():
@@ -23,8 +21,14 @@ def ipcheck():
         "response_url": form_data.get("response_url")
     }
 
-    # Send request to Diaflow
-    requests.post(DIAFLOW_API, headers=HEADERS, json=payload)
+    resp = requests.post(
+        f"{DIAFLOW_WEBHOOK}?api_key={API_KEY}",
+        headers=HEADERS,
+        json=payload
+    )
 
-    # Slack request response <= 3s
+    print("Slack payload:", form_data)
+    print("Forwarding:", payload)
+    print("Diaflow resp:", resp.status_code, resp.text)
+
     return "Processing your request…", 200
