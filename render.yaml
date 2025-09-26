@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: slack-ipcheck-middleware
+    env: python
+    buildCommand: ""
+    startCommand: gunicorn app:app
